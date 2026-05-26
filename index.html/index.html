@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rivanildo Barreto | Ciência Forense e Justiça</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior: smooth;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background:#020202;
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    /* Hero ultra escuro e cinematográfico */
+    .hero{
+      min-height:100vh;
+      background:
+      linear-gradient(rgba(2, 2, 2, 0.85), rgba(2, 2, 2, 0.98)),
+      url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=2070&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      position:relative;
+      padding-bottom:60px;
+    }
+
+    /* Navbar Responsiva Premium */
+    .navbar{
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:25px 5%;
+      position:fixed;
+      top:0;
+      z-index:999;
+      background:rgba(2, 2, 2, 0.5);
+      backdrop-filter:blur(12px);
+      -webkit-backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(212,163,79,.12);
+      transition: all 0.4s ease;
+    }
+
+    .navbar.shrink {
+      padding: 12px 5%;
+      background: rgba(2, 2, 2, 0.98);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    .logo-area{
+      display:flex;
+      align-items:center;
+      gap:15px;
+    }
+
+    /* O Escudo agora brilha como identidade visual principal na barra de navegação */
+    .logo-escudo{
+      width:60px;
+      height: auto;
+      filter: drop-shadow(0 0 8px rgba(212,163,79,0.3));
+    }
+
+    .logo-text h2{
+      font-size:20px;
+      color:#f2d18a;
+      font-family:'Cinzel', serif;
+      letter-spacing: 1px;
+      line-height: 1.2;
+    }
+
+    .logo-text p{
+      font-size:11px;
+      opacity:.75;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-right-container {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+    }
+
+    .menu{
+      display:flex;
+      gap:25px;
+    }
+
+    .menu a{
+      color:#f2d18a;
+      font-size:13px;
+      transition:.3s;
+      position:relative;
+      text-transform: uppercase;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 1px;
+    }
+
+    .menu a:hover{
+      color:#fff;
+    }
+
+    .menu a::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-5px;
+      width:0%;
+      height:1px;
+      background:#d4a34f;
+      transition:.3s;
+    }
+
+    .menu a:hover::after{
+      width:100%;
+    }
+
+    .social-icons-nav {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-icons-nav a {
+      color: #f2d18a;
+      border: 1px solid rgba(212, 163, 79, 0.3);
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 13px;
+      transition: all 0.3s ease;
+    }
+
+    .social-icons-nav a:hover {
+      background: linear-gradient(135deg,#c99842,#f2d18a);
+      color: #020202;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(212, 163, 79, 0.4);
+      border-color: transparent;
+    }
+
+    /* Layout Central com foto de perfil à esquerda e títulos alinhados à direita */
+    .hero-content{
+      display:flex;
+      flex-direction:row;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+      padding:160px 8% 40px 8%;
+      gap: 50px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .profile-photo-container {
+      flex-shrink: 0;
+    }
+
+    .profile-img {
+      width: 260px;
+      height: 340px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid #f3d18d;
+      box-shadow: 0 0 25px rgba(212, 163, 79, 0.25);
+    }
+
+    .hero-text-container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .hero-content h1{
+      font-family:'Cinzel', serif;
+      font-size:46px;
+      color:#f3d18d;
+      max-width:850px;
+      margin-bottom:25px;
+      letter-spacing: 2px;
+      line-height: 1.25;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+    }
+
+    .hero-content p{
+      max-width:750px;
+      font-size:17px;
+      line-height:1.75;
+      color:#cccccc;
+      margin-bottom:45px;
+      font-weight: 300;
+    }
+
+    /* Grid de Botões Rápidos de Conversão */
+    .hero-buttons-container {
+      display: flex;
+      gap: 20px;
+      width: 100%;
+      max-width: 550px;
+      justify-content: flex-start;
+    }
+
+    .btn-action {
+      flex: 1;
+      background: #0a0a0a;
+      border: 1px solid rgba(212, 163, 79, 0.25);
+      padding: 15px 22px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-action:hover {
+      border-color: #f2d18a;
+      background: rgba(212, 163, 79, 0.05);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    }
+
+    .btn-action i {
+      font-size: 1.4rem;
+      color: #f2d18a;
+    }
+
+    .btn-action-text {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .btn-action-text label {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      color: #f2d18a;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    .btn-action-text span {
+      font-size: 13px;
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    section {
+      padding: 100px 6%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:55px;
+    }
+
+    .section-title h2{
+      font-family:'Cinzel', serif;
+      font-size:42px;
+      color:#f2d18a;
+      margin-bottom:15px;
+      letter-spacing: 1px;
+    }
+
+    .section-title p{
+      color:#888;
+      max-width:750px;
+      margin:auto;
+      line-height:1.8;
+      font-weight: 300;
+    }
+
+    .services{
+      background:#060606;
+      border-top: 1px solid rgba(212,163,79,.08);
+    }
+
+    .advanced-features {
+      background: #020202;
+      border-top: 1px solid rgba(212,163,79,.08);
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:linear-gradient(180deg,#0f0f0f,#050505);
+      border:1px solid rgba(212,163,79,.18);
+      border-radius:12px;
+      overflow:hidden;
+      transition:.4s;
+    }
+
+    .card:hover {
+      transform:translateY(-8px);
+      border-color:#d4a34f;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.7);
+    }
+
+    .card img{
+      width:100%;
+      height:210px;
+      object-fit:cover;
+      filter: brightness(80%) contrast(105%);
+    }
+
+    .card-content{
+      padding:25px;
+    }
+
+    .card h3{
+      color:#f2d18a;
+      margin-bottom:12px;
+      font-size:22px;
+      font-family:'Cinzel', serif;
+    }
+
+    .card p{
+      color:#aaaaaa;
+      line-height:1.75;
+      font-size:14px;
+      font-weight: 300;
+      text-align: justify;
+    }
+
+    /* Rodapé Unificado Completo e Elegante */
+    footer{
+      text-align:center;
+      padding:50px 20px;
+      background:#000000;
+      color:#666;
+      border-top:1px solid rgba(212,163,79,.08);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 25px;
+      margin-bottom: 5px;
+    }
+
+    .footer-links a {
+      color: #999;
+      font-size: 14px;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-links a:hover {
+      color: #f2d18a;
+    }
+
+    /* Animações de Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* --- RESPONSIVIDADE ADAPTATIVA --- */
+    @media(max-width:992px){
+      .navbar{
+        padding:15px 4%;
+        flex-direction:column;
+        gap:15px;
+      }
+      
+      .navbar.shrink {
+        padding: 12px 4%;
+      }
+
+      .nav-right-container {
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+      }
+
+      .menu {
+        gap: 20px;
+      }
+
+      .hero-content {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 180px;
+        gap: 30px;
+      }
+
+      .hero-text-container {
+        align-items: center;
+        text-align: center;
+      }
+
+      .hero-content h1{
+        font-size:36px;
+        margin-top: 10px;
+      }
+
+      .hero-buttons-container {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero-buttons-container {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+      }
+      .section-title h2 {
+        font-size: 32px;
+      }
+      .logo-area {
+        flex-direction: column;
+        text-align: center;
+        gap: 6px;
+      }
+      .footer-links {
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+      }
+      .profile-img {
+        width: 200px;
+        height: 260px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+
+    <nav class="navbar" id="main-nav">
+      <div class="logo-area">
+        <img class="logo-escudo" src="sem fundo.png" alt="Escudo Rivanildo Barreto">
+
+        <div class="logo-text">
+          <h2>Rivanildo Barreto</h2>
+          <p>Perito Judicial & Assistente Técnico</p>
+        </div>
+      </div>
+
+      <div class="nav-right-container">
+        <div class="menu">
+          <a href="#">Início</a>
+          <a href="#especialidades">Especialidades</a>
+          <a href="#servicos-avancados">Serviços</a>
+        </div>
+
+        <div class="social-icons-nav">
+          <a href="https://wa.me/5579998964378" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="peritorivanildobarreto@gmail.com" title="E-mail"><i class="far fa-envelope"></i></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="hero-content reveal">
+      <div class="profile-photo-container">
+        <img class="profile-img" src="perfil2.jpeg" alt="Rivanildo Barreto">
+      </div>
+
+      <div class="hero-text-container">
+        <h1><br>CIÊNCIA FORENSE E JUSTIÇA</h1>
+
+        <p>
+          Atuação técnica de excelência e emissão de pareceres rigorosos em ambiente judicial e privado, transformando vestígios complexos em provas sólidas e irrefutáveis.
+        </p>
+
+        <div class="hero-buttons-container">
+          <a href="https://wa.me/5579998964378" target="_blank" class="btn-action">
+            <i class="fa-brands fa-whatsapp"></i>
+            <div class="btn-action-text">
+              <label>WhatsApp</label>
+              <span>(79) 99989-64378</span>
+            </div>
+          </a>
+
+          <a href="peritorivanildobarreto@gmail.com" class="btn-action">
+            <i class="fa-regular fa-envelope"></i>
+            <div class="btn-action-text">
+              <label>E-mail</label>
+              <span>peritorivanildobarreto@gmail.com</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </header>
+
+  <section class="services" id="especialidades">
+
+    <div class="section-title reveal">
+      <h2>Áreas de Atuação</h2>
+      <p>
+        Soluções periciais de alto nível técnico fundamentadas nas ciências forenses modernas.
+      </p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card reveal">
+        <img src="computacao-forense.jpg" alt="Computação Forense">
+        <div class="card-content">
+          <h3>Computação Forense</h3>
+          <p>
+            Análise e extração estruturada de evidências em mídias digitais, proteção da cadeia de custódia e auditoria técnica de dados e sistemas corporativos.
+          </p>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <img src="grafotecnica.jpg" alt="Grafotécnica">
+        <div class="card-content">
+          <h3>Grafotécnica</h3>
+          <p>
+            Exame grafoscópico minucioso e comparativo para atestar a autenticidade ou falsidade de assinaturas e rubricas por meio de ataques cinéticos estruturados.
+          </p>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <img src="Papiloscopia-Forense.jpg" alt="Papiloscopia">
+        <div class="card-content">
+          <h3>Papiloscopia</h3>
+          <p>
+            Pesquisa, isolamento, revelação e confronto técnico de impressões digitais latentes visando a correta identificação humana em demandas processuais.
+          </p>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <img src="documentoscopia.png" alt="Documentoscopia">
+        <div class="card-content">
+          <h3>Documentoscopia</h3>
+          <p>
+            Análise físico-documental completa de papéis, selos de segurança, lavagens químicas e adulterações em contratos.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="advanced-features" id="servicos-avancados">
+    
+    <div class="section-title reveal">
+      <h2>Serviços Periciais Avançados</h2>
+      <p>
+        Suporte estratégico e investigação técnica de alta tecnologia para subsidiar defesas e tomadas de decisão.
+      </p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card reveal">
+        <img src="pericia digital.jpg" alt="Perícia Forense Digital">
+        <div class="card-content">
+          <h3>Perícia Forense Digital</h3>
+          <p>
+            Investigação científica aprofundada em ambientes computacionais, recuperação de arquivos apagados, análise de metadados, e-mails e logs de servidores para comprovação técnica de ilícitos cibernéticos.
+          </p>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <img src="Assistente tc.jpg" alt="Assistente Técnico de Advogados">
+        <div class="card-content">
+          <h3>Assistente Técnico de Advogados</h3>
+          <p>
+            Atuação estratégica auxiliando escritórios de advocacia na elaboração de quesitos precisos, acompanhamento de diligências periciais e formulação de pareceres técnicos divergentes ou convergentes.
+          </p>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <img src="investigaçao.jpeg" alt="Investigação Digital Corporativa">
+        <div class="card-content">
+          <h3>Investigação Digital Corporativa</h3>
+          <p>
+            Auditoria técnica minuciosa focada na detecção de fraudes internas, desvio de propriedade intelectual, concorrência desleal e vazamento de informações sigilosas dentro do ambiente corporativo.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="https://wa.me/5579998964378" target="_blank"><i class="fab fa-whatsapp"></i> Fale via WhatsApp</a>
+      <a href="peritorivanildobarreto@gmail.com"><i class="far fa-envelope"></i> Envie um E-mail</a>
+    </div>
+    <div>
+      &copy; 2026 Instituto de Perícia Forense JRB. Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <script>
+    // 1. Efeito dinâmico na Navbar ao rolar a página
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('main-nav');
+      if (window.scrollY > 40) {
+        nav.classList.add('shrink');
+      } else {
+        nav.classList.remove('shrink');
+      }
+    });
+
+    // 2. Animação de Scroll Reveal
+    const revealElements = document.querySelectorAll('.reveal');
+    const checkReveal = () => {
+      const triggerPoint = window.innerHeight * 0.88;
+      revealElements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        if (elementTop < triggerPoint) {
+          element.classList.add('active');
+        }
+      });
+    };
+
+    window.addEventListener('scroll', checkReveal);
+    window.addEventListener('load', checkReveal);
+  </script>
+
+</body>
+</html>
